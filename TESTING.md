@@ -36,12 +36,35 @@ Covered:
 - Permissionless closure, paginated task discovery, unavailable network time rejected.
 - Consensus closure serialization with cloudpickle.
 
+## Studio and Public CI
+
+Public CI run `46692215576` passed for source commit
+`09065d6a8b2c8a9f994f6e1ccf989c3f8859a6b1`.
+Actual Studio deployment `0xd6bba30dbe27fa0c24083bfb09117525821bdfd427e47e3cebef9276e29be8aa`
+finalized SUCCESS / Accepted. Explorer full source matches the pinned GitHub source
+after CRLF/terminal-whitespace normalization. Finalized version readback passed.
+See `deployments/studionet.json` for address, source and live-demo progress.
+
+## Completed Live Workflow
+
+Six write transactions completed FINALIZED / accepted / successful return: create task,
+two named-provider commitments, two deadline-separated reveals and consensus assessment.
+Assessment transaction:
+`0x0829fe243078515ebf6ec0c05a491afd8ad351a44888344a3def7fcf42035948`.
+Receipt:
+`icr_99daeb22c690d91f8d83bdce749144337d7973263854c2e93b4cb42886548122`.
+
+`npm run verify-live` passed against real Studionet using official genlayer-js 2.0.0.
+It verifies finality/outcome/execution, transaction hash/sender/destination, exact returned
+IDs, specific task and receipt readback, canonical SHA-256 commitments, complete response
+hashes and phase times, result bindings, and paginated discovery. The stored outcomes are
+nonconforming for the indefinite-retry response and conforming for the bounded-retry response.
+Full public records are saved in `deployments/live-workflow.json` for independent reproduction.
+Both wallets are controlled synthetic test actors, not independent external users.
+
 ## Not Yet Verified
 
 - GenVM semantic lint against downloaded v0.4 runner artifacts.
-- Public GitHub CI execution (workflow supplied, repository not yet published).
-- Matching deployed source, actual Studio chain identity and finalized deployment.
-- Live two-provider commit/reveal/consensus receipts and finalized state readback.
 - Any external consumer integration, payment, model provenance or inference marketplace.
 
 Do not describe these missing checks as completed. Deployment and live evidence must be

@@ -4,7 +4,11 @@ Commit-reveal admission and consensus-checked response-conformance receipts for 
 
 ## Status
 
-Local implementation under test. No public deployment or production integration is claimed.
+Verified Studio deployment: [0xAcDd02754723C994452EB91F971AC21e16086910](https://explorer-studio.genlayer.com/address/0xAcDd02754723C994452EB91F971AC21e16086910),
+Studionet chain 61999, Normal Full Consensus. Deployment finalized successfully and the
+complete Explorer source matches GitHub commit `09065d6a8b2c8a9f994f6e1ccf989c3f8859a6b1`
+after CRLF/terminal-whitespace normalization. See `deployments/studionet.json` for proof
+and the latest live workflow checkpoint. No production integration is claimed.
 This is an Intelligent Contract building block, not a procurement, payment or staking app.
 
 ## Why this needs GenLayer
@@ -102,6 +106,17 @@ python -m pytest tests -q
 
 Tests execute the submitted Python contract using official GenLayer Direct Mode. Model
 answers are mocked, including disagreement and malformed results; they are not live-network
-consensus or production semantic-accuracy evidence. Public CI runs the same suite when
-the repository is published. Deployment verification and live transaction evidence will
-be recorded separately after an authorized Studio deployment.
+consensus or production semantic-accuracy evidence. The [public CI run](https://github.com/klopp78/inferencecommitguard-genlayer/actions/runs/46692215576)
+passed all 43 tests. Live transaction evidence is recorded separately in `deployments/`.
+
+Read-only reproduction of the synthetic Studio demonstration (no wallet or key needed):
+
+```sh
+npm ci --ignore-scripts
+npm run verify-live
+```
+
+This checks finalized accepted execution, exact returned IDs, sending wallets and destination,
+then independently recomputes the task, response, commitment, bundle and receipt hashes from
+finalized state. It also verifies both phase timestamps, historical discovery and the intended
+conforming/nonconforming distinction. It does not prove independent authorship or model origin.

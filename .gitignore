@@ -5,3 +5,4 @@ __pycache__/
 artifacts/
 *.pyc
 private-commitments/
+node_modules/

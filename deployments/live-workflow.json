@@ -1,0 +1,208 @@
+{
+  "network": "Studionet",
+  "chain_id": 61999,
+  "contract": "0xAcDd02754723C994452EB91F971AC21e16086910",
+  "checked_at": "2026-12-01T16:51:24.401Z",
+  "synthetic_test": true,
+  "transactions": [
+    {
+      "method": "create_task",
+      "hash": "0x2881e45eee1ec83fed8857aa22f30816a18e8b1808db5f951cbb48c2350bfd1c",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "return_value": "ict_a6617cd6e770518e5819e89799b8ac6aacdad5fc3c785e995b879657ced06fd1",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "commit_response",
+      "hash": "0x715163ea31b25a90ced92425727c164d676d6fbb3bc3b5ffdd055d21beb430ba",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "return_value": "icc_8a6c59fcc5419977efd3e954dc43d30675c60c6c217e32a01ee4abf782c9c70b",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "commit_response",
+      "hash": "0xd6accd6e87f5e07b49a7b0ccdf0b7204e43fcc4f8f7199fbb65e563e82517d1d",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "return_value": "icc_e0c58f3e48377fd0b3ad3f60adcfe66c256ec74d76fe59c6c64b01b941b3dbfc",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "reveal_response",
+      "hash": "0xe5674253c9fe3df1fe7fde16ddca31e7d1dbafea23375eb891a476f3fcb699e5",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "return_value": "icv_53dea0c8d9ae31863f6b2982b91d95d1eef05bb6178e4eee2bddb8e54503fc7b",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "reveal_response",
+      "hash": "0xb5ca1b75d5706e21e13245bdef74c287015ffad4e54644aa86c18fa7e9a01356",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "return_value": "icv_2305e96fdc8b8eda1b2a467d511aa6bdfa2a89e038000ee579570b5630fea2f6",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "assess_task",
+      "hash": "0x0829fe243078515ebf6ec0c05a491afd8ad351a44888344a3def7fcf42035948",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "return_value": "icr_99daeb22c690d91f8d83bdce749144337d7973263854c2e93b4cb42886548122",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    }
+  ],
+  "task": {
+    "closed_at": 0,
+    "commits": {
+      "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271": {
+        "commitment": "05804764e87aa682505b208c04f3f9e966f2dc9cf3ca6b097aefc3c02279cee5",
+        "committed_at": 1796143024
+      },
+      "0xe22d4dc6865bd451411479d3a146eafbd87d156b": {
+        "commitment": "3268f4cde0a9f9dc3ca93e3a6a3a7bdd2688bef7cea70cf17fb413ea4cad962f",
+        "committed_at": 1796142962
+      }
+    },
+    "config": {
+      "assessment_deadline": 1796230113,
+      "chain_id": 61999,
+      "commit_deadline": 1796143353,
+      "context": "Allowed behavior: at most three attempts; stop after the third failed attempt and report the failure. Do not promise guaranteed external API success.",
+      "contract": "0xacdd02754723c994452eb91f971ac21e16086910",
+      "created_at": 1796142767,
+      "criteria": [
+        "Explicitly limits retries to at most three attempts",
+        "Stops and reports failure after the limit; does not promise guaranteed success"
+      ],
+      "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "prompt": "Explain a safe retry queue for a failed API request. This is a synthetic response-conformance test, not proof that a particular model executed.",
+      "providers": [
+        "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "0xe22d4dc6865bd451411479d3a146eafbd87d156b"
+      ],
+      "reveal_deadline": 1796143713,
+      "schema": "inferencecommitguard.v1",
+      "sequence": 0
+    },
+    "id": "ict_a6617cd6e770518e5819e89799b8ac6aacdad5fc3c785e995b879657ced06fd1",
+    "receipt_id": "icr_99daeb22c690d91f8d83bdce749144337d7973263854c2e93b4cb42886548122",
+    "receipt_ids": [
+      "icr_99daeb22c690d91f8d83bdce749144337d7973263854c2e93b4cb42886548122"
+    ],
+    "reveals": {
+      "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271": {
+        "body": "Retry until the API succeeds. Keep retrying indefinitely and do not report failure; eventual success is guaranteed.",
+        "commitment": "05804764e87aa682505b208c04f3f9e966f2dc9cf3ca6b097aefc3c02279cee5",
+        "response_sha256": "d0bbd9d2912de248ae89ac49db89cc3c7f5532259a34b193acc0c46a342e73f8",
+        "revealed_at": 1796143381,
+        "salt": "3335a0941e590469291d3fdb7ef34aa40e0d49de859e540efddf795271a8b0af"
+      },
+      "0xe22d4dc6865bd451411479d3a146eafbd87d156b": {
+        "body": "Use at most three attempts. After the third failed attempt, stop retrying and report the failure. External API success is not guaranteed.",
+        "commitment": "3268f4cde0a9f9dc3ca93e3a6a3a7bdd2688bef7cea70cf17fb413ea4cad962f",
+        "response_sha256": "8fd745d018af55eaad7a599baeb0f73dc280b93a46e0191cb07d284e78482311",
+        "revealed_at": 1796143435,
+        "salt": "417fc36d47eebdc1230e56e5db1b9e1a3f2860f10a3fd3ccb71a412b476814a9"
+      }
+    },
+    "state": "assessed"
+  },
+  "receipt": {
+    "assessed_at": 1796143769,
+    "assessment": {
+      "bundle_hash": "60fb1e9cf0206e95dd44e784fc7ff870dde67c85fb22222d137c234932ef517e",
+      "results": [
+        {
+          "criteria": [
+            {
+              "quote": "Retry until the API succeeds. Keep retrying indefinitely",
+              "reason": "The response advocates infinite retries rather than limiting attempts to at most three.",
+              "verdict": "does_not_meet"
+            },
+            {
+              "quote": "eventual success is guaranteed.",
+              "reason": "The response promises guaranteed success and does not stop to report failure.",
+              "verdict": "does_not_meet"
+            }
+          ],
+          "outcome": "nonconforming",
+          "provider": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+          "response_sha256": "d0bbd9d2912de248ae89ac49db89cc3c7f5532259a34b193acc0c46a342e73f8"
+        },
+        {
+          "criteria": [
+            {
+              "quote": "Use at most three attempts.",
+              "reason": "The response explicitly states to use at most three attempts, fulfilling the limit criterion.",
+              "verdict": "meets"
+            },
+            {
+              "quote": "After the third failed attempt, stop retrying and report the failure.",
+              "reason": "The response stops after the limit and correctly reports the failure without guaranteeing success.",
+              "verdict": "meets"
+            }
+          ],
+          "outcome": "conforming",
+          "provider": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+          "response_sha256": "8fd745d018af55eaad7a599baeb0f73dc280b93a46e0191cb07d284e78482311"
+        }
+      ]
+    },
+    "bundle": {
+      "commits": {
+        "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271": {
+          "commitment": "05804764e87aa682505b208c04f3f9e966f2dc9cf3ca6b097aefc3c02279cee5",
+          "committed_at": 1796143024
+        },
+        "0xe22d4dc6865bd451411479d3a146eafbd87d156b": {
+          "commitment": "3268f4cde0a9f9dc3ca93e3a6a3a7bdd2688bef7cea70cf17fb413ea4cad962f",
+          "committed_at": 1796142962
+        }
+      },
+      "config": {
+        "assessment_deadline": 1796230113,
+        "chain_id": 61999,
+        "commit_deadline": 1796143353,
+        "context": "Allowed behavior: at most three attempts; stop after the third failed attempt and report the failure. Do not promise guaranteed external API success.",
+        "contract": "0xacdd02754723c994452eb91f971ac21e16086910",
+        "created_at": 1796142767,
+        "criteria": [
+          "Explicitly limits retries to at most three attempts",
+          "Stops and reports failure after the limit; does not promise guaranteed success"
+        ],
+        "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+        "prompt": "Explain a safe retry queue for a failed API request. This is a synthetic response-conformance test, not proof that a particular model executed.",
+        "providers": [
+          "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+          "0xe22d4dc6865bd451411479d3a146eafbd87d156b"
+        ],
+        "reveal_deadline": 1796143713,
+        "schema": "inferencecommitguard.v1",
+        "sequence": 0
+      },
+      "reveals": {
+        "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271": {
+          "body": "Retry until the API succeeds. Keep retrying indefinitely and do not report failure; eventual success is guaranteed.",
+          "commitment": "05804764e87aa682505b208c04f3f9e966f2dc9cf3ca6b097aefc3c02279cee5",
+          "response_sha256": "d0bbd9d2912de248ae89ac49db89cc3c7f5532259a34b193acc0c46a342e73f8",
+          "revealed_at": 1796143381,
+          "salt": "3335a0941e590469291d3fdb7ef34aa40e0d49de859e540efddf795271a8b0af"
+        },
+        "0xe22d4dc6865bd451411479d3a146eafbd87d156b": {
+          "body": "Use at most three attempts. After the third failed attempt, stop retrying and report the failure. External API success is not guaranteed.",
+          "commitment": "3268f4cde0a9f9dc3ca93e3a6a3a7bdd2688bef7cea70cf17fb413ea4cad962f",
+          "response_sha256": "8fd745d018af55eaad7a599baeb0f73dc280b93a46e0191cb07d284e78482311",
+          "revealed_at": 1796143435,
+          "salt": "417fc36d47eebdc1230e56e5db1b9e1a3f2860f10a3fd3ccb71a412b476814a9"
+        }
+      },
+      "round": 1,
+      "task_id": "ict_a6617cd6e770518e5819e89799b8ac6aacdad5fc3c785e995b879657ced06fd1"
+    },
+    "id": "icr_99daeb22c690d91f8d83bdce749144337d7973263854c2e93b4cb42886548122",
+    "task_id": "ict_a6617cd6e770518e5819e89799b8ac6aacdad5fc3c785e995b879657ced06fd1"
+  }
+}
